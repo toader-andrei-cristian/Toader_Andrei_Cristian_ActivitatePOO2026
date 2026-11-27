@@ -1,0 +1,27 @@
+1001
+Samsung
+3000
+45
+4
+2.3 4.6 7.8 1
+Nr plieri: 2
+Dimensiune: 3
+
+1001
+Apple
+2000
+45
+3
+2.3 4.6 7.8
+Nr plieri: 2
+Dimensiune: 3
+
+1001
+honor
+6000
+45
+2
+4.6 7.8
+Nr plieri: 2
+Dimensiune: 3
+
