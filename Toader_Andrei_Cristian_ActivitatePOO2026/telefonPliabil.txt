@@ -25,3 +25,30 @@ honor
 Nr plieri: 2
 Dimensiune: 3
 
+1001
+honor
+6000
+45
+2
+4.6 7.8
+Nr plieri: 2
+Dimensiune: 3
+
+1001
+samsung
+6000
+45
+2
+4.6 7.8
+Nr plieri: 2
+Dimensiune: 3
+
+1001
+apple
+6000
+45
+2
+4.6 7.8
+Nr plieri: 2
+Dimensiune: 3
+
