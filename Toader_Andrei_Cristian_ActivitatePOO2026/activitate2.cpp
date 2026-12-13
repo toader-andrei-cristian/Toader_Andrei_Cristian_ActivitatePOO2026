@@ -111,7 +111,20 @@ public:
 		return this->pret > i.pret;
 	}
 
-
+	friend istream& operator>>(istream& in, Incarcator& actual) {
+		cout << "Pret: ";
+		in >> actual.pret;
+		cout << "Putere incarcare: ";
+		in >> actual.putereIncarcare;
+		cout << "Producator: ";
+		char buffer[100];
+		in >> buffer;
+		if (actual.producator != NULL)
+			delete[] actual.producator;
+		actual.producator = new char[strlen(buffer) + 1];
+		strcpy(actual.producator, buffer);
+		return in;
+	}
 };
 
 int Incarcator::nrIncarcatoare = 0;
