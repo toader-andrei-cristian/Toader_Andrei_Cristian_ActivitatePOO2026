@@ -89,6 +89,16 @@ public:
 		}
 		return *this;
 	}
+
+	friend ostream& operator<<(ostream& out, const Incarcator& actual) {
+		out << "Numar incarcatoare: " << actual.nrIncarcatoare << "; ";
+		out << "Pret: " << actual.pret << "; ";
+		out << "Putere incarcare: " << actual.putereIncarcare << "; ";
+		out << "Producator: " << actual.producator << "; ";
+		out << endl;
+		return out;
+	}
+
 };
 
 int Incarcator::nrIncarcatoare = 0;
