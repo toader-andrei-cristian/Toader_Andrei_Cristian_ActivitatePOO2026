@@ -43,6 +43,52 @@ public:
 	~Incarcator() {
 		delete[] producator;
 	}
+
+	Incarcator(const Incarcator& i) {
+		this->pret = i.pret;
+		this->putereIncarcare = i.putereIncarcare;
+		this->producator = new char[strlen(i.producator) + 1];
+		strcpy(this->producator, i.producator);
+		nrIncarcatoare++;
+	}
+
+	float getPret() {
+		return this->pret;
+	}
+
+	int getPutereIncarcare() {
+		return this->putereIncarcare;
+	}
+
+	char* getProducator() {
+		return this->producator;
+	}
+
+	void setPret(float pret) {
+		this->pret = pret;
+	}
+
+	void setPutereIncarcare(int putereIncarcare) {
+		this->putereIncarcare = putereIncarcare;
+	}
+
+	void setProducator(const char* producator) {
+		delete[] this->producator;
+		this->producator = new char[strlen(producator) + 1];
+		strcpy(this->producator, producator);
+	}
+
+	Incarcator& operator=(const Incarcator& i) {
+		if (this != &i) {
+			this->pret = i.pret;
+			this->putereIncarcare = i.putereIncarcare;
+			if (this->producator != NULL)
+				delete[] this->producator;
+			this->producator = new char[strlen(i.producator) + 1];
+			strcpy_s(producator, strlen(i.producator) + 1, i.producator);
+		}
+		return *this;
+	}
 };
 
 int Incarcator::nrIncarcatoare = 0;
