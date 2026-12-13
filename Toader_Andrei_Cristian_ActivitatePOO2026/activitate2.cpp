@@ -106,6 +106,12 @@ public:
 	operator int() {
 		return this->putereIncarcare;
 	}
+
+	bool operator>(const Incarcator& i) {
+		return this->pret > i.pret;
+	}
+
+
 };
 
 int Incarcator::nrIncarcatoare = 0;
