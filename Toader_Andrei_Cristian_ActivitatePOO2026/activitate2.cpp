@@ -99,6 +99,13 @@ public:
 		return out;
 	}
 
+	float getPretFinal(int tva) {
+		return this->pret + (tva/100.0)*this->pret;
+	}
+
+	operator int() {
+		return this->putereIncarcare;
+	}
 };
 
 int Incarcator::nrIncarcatoare = 0;
