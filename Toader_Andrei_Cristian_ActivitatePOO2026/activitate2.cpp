@@ -138,7 +138,7 @@ public:
 		return result;
 	}
 
-	bool operator==(const Incarcator& i) {
+	bool operator==(Incarcator i) {
 		if (this->pret != i.pret)
 			return false;
 		if (this->putereIncarcare != i.putereIncarcare)
@@ -181,3 +181,47 @@ public:
 };
 
 int Incarcator::nrIncarcatoare = 0;
+
+int main() {
+	Incarcator i1;
+	Incarcator i2(120, 52.3, "Sony");
+	Incarcator i3 = i1;
+	i3 = i2;
+
+	cin >> i1;
+	cout << i2;
+
+	i1.setPret(80.5);
+	i1.setPutereIncarcare(65);
+	i1.setProducator("Apple");
+
+	cout << "Pretul primului incarcator: " << i1.getPret() << endl;
+	cout << "Puterea de incarcare a primului incarcator: " << i1.getPutereIncarcare() << endl;
+	cout << "Producatorul primului incarcator: " << i1.getProducator() << endl;
+	cout << "Pretul final pentru al doilea incarcator cu TVA 19%: " << i2.getPretFinal(19) << endl;
+
+	int putere = i1;
+	cout << "Cast implicit la int (putere): " << putere << endl;
+
+	if (i1 > i2)
+		cout << "Primul incarcator este mai scump." << endl;
+	else
+		cout << "Al doilea incarcator este mai scump." << endl;
+
+	if (i1 == i3)
+		cout << "Incarcatoare identice." << endl;
+	else
+		cout << "Incarcatoare diferite." << endl;
+
+	Incarcator i4 = i1 + 10.5f;
+	Incarcator i5 = 20.0f + i1;
+	i4 = i1--;
+	i4 = --i1;
+	i4 = i1++;
+	i4 = ++i1;
+	cout << "Pretul pentru al doilea incarcator cu discount 20%: " << i2(20) << endl;
+	if (!i1)
+		cout << "Incarcatorul este gratuit." << endl;
+	else
+		cout << "Incarcatorul are pret > 0." << endl;
+}
