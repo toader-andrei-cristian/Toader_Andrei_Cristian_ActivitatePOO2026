@@ -137,6 +137,19 @@ public:
 		result.pret = i.pret + crestere;
 		return result;
 	}
+
+	bool operator==(const Incarcator& i) {
+		if (this->pret != i.pret)
+			return false;
+		if (this->putereIncarcare != i.putereIncarcare)
+			return false;
+		if (strcmp(this->producator, i.producator) != 0)
+			return false;
+
+		return true;
+	}
+
+
 };
 
 int Incarcator::nrIncarcatoare = 0;
