@@ -178,12 +178,31 @@ public:
 	float operator()(int discount) {
 		return this->pret - (discount / 100.0) * this->pret;
 	}
+
+	friend ofstream& operator<<(ofstream& out, const Incarcator& actual) {
+		out << actual.pret << endl;
+		out << actual.putereIncarcare << endl;
+		out << actual.producator << endl;
+		return out;
+	}
+
+	friend ifstream& operator>>(ifstream& in, Incarcator& actual) {
+		in >> actual.pret;
+		in >> actual.putereIncarcare;
+		char buffer[100];
+		in >> buffer;
+		if (actual.producator != NULL)
+			delete[] actual.producator;
+		actual.producator = new char[strlen(buffer) + 1];
+		strcpy(actual.producator, buffer);
+		return in;
+	}
 };
 
 int Incarcator::nrIncarcatoare = 0;
 
 int main() {
-	Incarcator i1;
+	/*Incarcator i1;
 	Incarcator i2(120, 52.3, "Sony");
 	Incarcator i3 = i1;
 	i3 = i2;
@@ -223,5 +242,15 @@ int main() {
 	if (!i1)
 		cout << "Incarcatorul este gratuit." << endl;
 	else
-		cout << "Incarcatorul are pret > 0." << endl;
+		cout << "Incarcatorul are pret > 0." << endl;*/
+	Incarcator i1;
+
+	ofstream fisier2("incarcator.txt", ios::out);
+	fisier2 << i1;
+	fisier2.close();
+
+	ifstream fisier1("incarcator.txt", ios::in);
+	fisier1 >> i1;
+	fisier1.close();
+	cout << i1;
 }
