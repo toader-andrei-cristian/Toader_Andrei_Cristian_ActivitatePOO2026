@@ -170,6 +170,14 @@ public:
 		this->pret++;
 		return *this;
 	}
+
+	bool operator!() {
+		return this->pret == 0;
+	}
+
+	float operator()(int discount) {
+		return this->pret - (discount / 100.0) * this->pret;
+	}
 };
 
 int Incarcator::nrIncarcatoare = 0;
