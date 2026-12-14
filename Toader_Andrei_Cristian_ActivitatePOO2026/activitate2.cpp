@@ -149,7 +149,27 @@ public:
 		return true;
 	}
 
+	Incarcator operator--(int) {
+		Incarcator copie = *this;
+		this->pret--;
+		return copie;
+	}
 
+	Incarcator& operator--() {
+		this->pret--;
+		return *this;
+	}
+
+	Incarcator operator++(int) {
+		Incarcator copie = *this;
+		this->pret++;
+		return copie;
+	}
+
+	Incarcator& operator++() {
+		this->pret++;
+		return *this;
+	}
 };
 
 int Incarcator::nrIncarcatoare = 0;
