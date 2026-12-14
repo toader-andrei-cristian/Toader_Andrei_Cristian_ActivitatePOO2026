@@ -125,6 +125,18 @@ public:
 		strcpy(actual.producator, buffer);
 		return in;
 	}
+
+	Incarcator operator+(float crestere) {
+		Incarcator result = *this;
+		result.pret = this->pret + crestere;
+		return result;
+	}
+
+	friend Incarcator operator+(float crestere, Incarcator i) {
+		Incarcator result = i;
+		result.pret = i.pret + crestere;
+		return result;
+	}
 };
 
 int Incarcator::nrIncarcatoare = 0;
