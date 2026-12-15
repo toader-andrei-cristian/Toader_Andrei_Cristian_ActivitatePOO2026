@@ -97,7 +97,24 @@ public:
 		result.spatiuMemorie = this->spatiuMemorie + t.spatiuMemorie;
 		return result;
 	}
-
+	friend ofstream& operator<<(ofstream& out, const Tableta& t) {
+		out << t.model << endl;
+		out << t.spatiuMemorie << endl;
+		out << t.putereProcesor << endl;
+		return out;
+	}
+	friend ifstream& operator>>(ifstream& in, Tableta& t) {
+		char buffer[100];
+		in >> buffer;
+		if (t.model != NULL) {
+			delete[] t.model;
+		}
+		t.model = new char[strlen(buffer) + 1];
+		strcpy(t.model, buffer);
+		in >> t.spatiuMemorie;
+		in >> t.putereProcesor;
+		return in;
+	}
 };
 
 int Tableta::contor = 0;
