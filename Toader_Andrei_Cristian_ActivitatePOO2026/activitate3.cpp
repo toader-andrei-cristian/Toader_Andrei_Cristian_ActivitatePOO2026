@@ -115,6 +115,27 @@ public:
 		in >> t.putereProcesor;
 		return in;
 	}
+	void scrieInFisierBinar(ofstream& fis) {
+		int n;
+		n = strlen(this->model);
+		fis.write((char*)&n, sizeof(int));
+		for (int i = 0; i < n; i++)
+			fis.write((char*)&this->model[i], sizeof(char));
+		fis.write((char*)&this->spatiuMemorie, sizeof(this->spatiuMemorie));
+		fis.write((char*)&this->putereProcesor, sizeof(this->putereProcesor));
+	}
+	void citireDinFisierBinar(ifstream& fis) {
+		int n = 0;
+		fis.read((char*)&n, sizeof(int));
+		if (this->model != NULL)
+			delete[] this->model;
+		this->model = new char[n + 1];
+		for (int i = 0; i < n; i++)
+			fis.read((char*)&this->model[i], sizeof(char));
+		this->model[n] = '\0';
+		fis.read((char*)&this->spatiuMemorie, sizeof(this->spatiuMemorie));
+		fis.read((char*)&this->putereProcesor, sizeof(this->putereProcesor));
+	}
 };
 
 int Tableta::contor = 0;
