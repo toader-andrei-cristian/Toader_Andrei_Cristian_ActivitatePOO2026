@@ -315,6 +315,12 @@ int main() {
 
 	Incarcator i2;
 
-	ofstream fisier2("");
+	fstream fis1("incarcatorb.txt", ios::out | ios::binary);
+	i2.scrieInFisierBinar(fis1);
+	fis1.close();
 
+	fstream fis2("incarcatorb.txt", ios::in | ios::binary);
+	i2.citireDinFisierBinar(fis2);
+	fis2.close();
+	cout << "Citit din fisier binar: " << i2;
 }
