@@ -179,3 +179,74 @@ public:
 };
 
 int Tableta::contor = 0;
+
+int main() {
+	Tableta t1;
+	Tableta t2("iPad", 128, 3.5);
+	Tableta t3 = t2;
+	t3 = t1;
+
+	cout << t1;
+	cout << t2;
+
+	t1.setModel("Lenovo");
+	t1.setSpatiuMemorie(256);
+	t1.setPutereProcesor(3.9f);
+	cout << "Model t1: " << t1.getModel()
+		<< ", Memorie: " << t1.getSpatiuMemorie()
+		<< ", Procesor: " << t1.getPutereProcesor() << endl;
+
+	if (t2.poateFiInstalata(50))
+		cout << "Aplicatia poate fi instalata pe t2." << endl;
+	else
+		cout << "Spatiu insuficient pe t2." << endl;
+
+	if (t1 > t2)
+		cout << "t1 are procesor mai puternic decat t2." << endl;
+	else
+		cout << "t2 are procesor mai puternic sau egal cu t1." << endl;
+
+	Tableta t4 = t1 + t2;
+	cout << "Suma memoriei (t1 + t2): " << t4;
+
+	ofstream fisTextOut("tableta.txt", ios::out);
+	fisTextOut << t2;
+	fisTextOut.close();
+
+	Tableta tCititText;
+	ifstream fisTextIn("tableta.txt", ios::in);
+	fisTextIn >> tCititText;
+	fisTextIn.close();
+	cout << "Citit din fisier text: " << tCititText;
+
+	ofstream fisBinOut("tableta.bin", ios::out | ios::binary);
+	t2.scrieInFisierBinar(fisBinOut);
+	fisBinOut.close();
+
+	Tableta tCititBin;
+	ifstream fisBinIn("tableta.bin", ios::in | ios::binary);
+	tCititBin.citireDinFisierBinar(fisBinIn);
+	fisBinIn.close();
+	cout << "Citit din fisier binar: " << tCititBin;
+
+	TabletaGrafica tg1;
+	TabletaGrafica tg2("Wacom", 512, 4.2, 8192, true);
+	TabletaGrafica tg3 = tg2;
+	tg1 = tg2;
+	cout << tg1;
+
+	Tableta* p = new Tableta("Huawei", 128, 3.2);
+	cout << "Obiect alocat dinamic: " << *p;
+	delete p;
+
+	int nrTablete = 2;
+	Tableta* v = new Tableta[nrTablete];
+	v[0].setModel("Xiaomi");
+	v[1].setModel("Asus");
+	for (int i = 0; i < nrTablete; i++) {
+		cout << v[i];
+	}
+	delete[] v;
+
+	return 0;
+}
