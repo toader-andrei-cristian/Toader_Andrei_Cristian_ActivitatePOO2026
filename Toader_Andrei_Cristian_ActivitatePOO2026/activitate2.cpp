@@ -197,9 +197,67 @@ public:
 		strcpy(actual.producator, buffer);
 		return in;
 	}
+
+	void scrieInFisierBinar(fstream& fis)
+	{
+		fis.write((char*)&this->pret, sizeof(this->pret));
+		fis.write((char*)&this->putereIncarcare, sizeof(this->putereIncarcare));
+		int n;
+		n = strlen(this->producator);
+		fis.write((char*)&n, sizeof(int));
+		for (int i = 0; i < n; i++)
+			fis.write((char*)&this->producator[i], sizeof(char));
+	}
+
+	void citireDinFisierBinar(fstream& fis) {
+		fis.read((char*)&this->pret, sizeof(this->pret));
+		fis.read((char*)&this->putereIncarcare, sizeof(this->putereIncarcare));
+		int n;
+		n = 0;
+		fis.read((char*)&n, sizeof(n));
+		if (this->producator != NULL)
+			delete[] this->producator;
+		this->producator = new char[n + 1];
+		for (int i = 0; i < n; i++)
+		{
+			fis.read((char*)&this->producator[i], sizeof(char));
+		}
+		this->producator[n] = '\0';
+	}
 };
 
 int Incarcator::nrIncarcatoare = 0;
+
+class IncarcatorWireless :public Incarcator {
+	float distantaMaxima;
+public:
+	IncarcatorWireless() :Incarcator() {
+		this->distantaMaxima = 14.2;
+	}
+	IncarcatorWireless(float distantaMaxima) :Incarcator(25, 70.5, "Microsoft") {
+		this->distantaMaxima = distantaMaxima;
+	}
+	IncarcatorWireless(const IncarcatorWireless& iw) :Incarcator(iw) {
+		this->distantaMaxima = iw.distantaMaxima;
+	}
+	IncarcatorWireless& operator=(const IncarcatorWireless& iw) {
+		if (this != &iw) {
+			(Incarcator)*this = (Incarcator)iw;
+			this->distantaMaxima = iw.distantaMaxima;
+		}
+		return *this;
+	}
+	~IncarcatorWireless() {
+
+	}
+	friend ostream& operator<<(ostream& out, const IncarcatorWireless& iw)
+	{
+		out << (Incarcator)iw;
+		out << "Distanta maxima: " << iw.distantaMaxima << endl;
+		out << endl;
+		return out;
+	}
+};
 
 int main() {
 	/*Incarcator i1;
@@ -243,7 +301,8 @@ int main() {
 		cout << "Incarcatorul este gratuit." << endl;
 	else
 		cout << "Incarcatorul are pret > 0." << endl;*/
-	Incarcator i1;
+
+	/*Incarcator i1;
 
 	ofstream fisier2("incarcator.txt", ios::out);
 	fisier2 << i1;
@@ -252,5 +311,10 @@ int main() {
 	ifstream fisier1("incarcator.txt", ios::in);
 	fisier1 >> i1;
 	fisier1.close();
-	cout << i1;
+	cout << i1;*/
+
+	Incarcator i2;
+
+	ofstream fisier2("");
+
 }
