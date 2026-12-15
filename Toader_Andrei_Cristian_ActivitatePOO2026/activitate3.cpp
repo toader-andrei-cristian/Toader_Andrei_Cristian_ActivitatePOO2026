@@ -77,6 +77,27 @@ public:
 		}
 		return *this;
 	}
+	friend ostream& operator<<(ostream& out, const Tableta& t) {
+		out << "ID: " << t.idTableta << " - ";
+		out << "Model: " << t.model << " - ";
+		out << "Spatiu memorie: " << t.spatiuMemorie << " - ";
+		out << "Putere procesor: " << t.putereProcesor << endl;
+		return out;
+	}
+	bool poateFiInstalata(int spatiuNecesar) {
+		if (spatiuNecesar <= this->spatiuMemorie)
+			return true;
+		else return false;
+	}
+	bool operator>(const Tableta& t) {
+		return this->putereProcesor > t.putereProcesor;
+	}
+	Tableta operator+(const Tableta& t) {
+		Tableta result = *this;
+		result.spatiuMemorie = this->spatiuMemorie + t.spatiuMemorie;
+		return result;
+	}
+
 };
 
 int Tableta::contor = 0;
