@@ -138,4 +138,44 @@ public:
 	}
 };
 
+class TabletaGrafica :public Tableta {
+	int nivelPresiune;
+	bool areStylus;
+public:
+	TabletaGrafica() :Tableta() {
+		this->nivelPresiune = 4;
+		this->areStylus = true;
+	}
+	TabletaGrafica(int nivelPresiune, bool areStylus) :Tableta("Samsung", 128, 4.9) {
+		this->nivelPresiune = nivelPresiune;
+		this->areStylus = areStylus;
+	}
+	TabletaGrafica(const TabletaGrafica& tg) :Tableta(tg) {
+		this->nivelPresiune = tg.nivelPresiune;
+		this->areStylus = tg.areStylus;
+	}
+	TabletaGrafica(const char* model, int spatiuMemorie, float putereProcesor, int nivelPresiune, bool areStylus)
+		: Tableta(model, spatiuMemorie, putereProcesor) {
+		this->nivelPresiune = nivelPresiune;
+		this->areStylus = areStylus;
+	}
+	~TabletaGrafica() {
+	}
+	TabletaGrafica& operator=(const TabletaGrafica& tg) {
+		if (this != &tg) {
+			Tableta::operator=(tg);
+			this->nivelPresiune = tg.nivelPresiune;
+			this->areStylus = tg.areStylus;
+		}
+		return *this;
+	}
+	friend ostream& operator<<(ostream& out, const TabletaGrafica& tg){
+		out << (Tableta)tg;
+		out << "Nivel presiune: " << tg.nivelPresiune << endl;
+		out << "Are stylus? " << tg.areStylus << endl;
+		out << endl;
+		return out;
+	}
+};
+
 int Tableta::contor = 0;
