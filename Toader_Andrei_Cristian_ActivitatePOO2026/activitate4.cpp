@@ -48,4 +48,17 @@ public:
 		}
 		return *this;
 	}
+	Concert& operator+=(int bileteNoi) {
+		this->nrBilete += bileteNoi;
+		return *this;
+	}
+	friend ofstream& operator<<(ofstream& out, const Concert& c) {
+		out << c.artist << endl;
+		out << c.nrBilete << endl;
+		out << c.pretBilet << endl;
+		return out;
+	}
+	explicit operator float() const {
+		return this->nrBilete * this->pretBilet;
+	}
 };
