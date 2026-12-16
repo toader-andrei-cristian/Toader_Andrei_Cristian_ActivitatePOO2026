@@ -31,4 +31,21 @@ public:
 		this->nrBilete = c.nrBilete;
 		this->pretBilet = c.pretBilet;
 	}
+	friend ostream& operator<<(ostream& out, const Concert& c) {
+		out << "Artist: " << c.artist << endl;
+		out << "Numar bilete: " << c.nrBilete << endl;
+		out << "Pret bilet: " << c.pretBilet << endl;
+		return out;
+	}
+	Concert& operator=(const Concert& c) {
+		if (this != &c) {
+			if (this->artist != NULL)
+				delete[] this->artist;
+			this->artist = new char[strlen(c.artist) + 1];
+			strcpy(this->artist, c.artist);
+			this->nrBilete = c.nrBilete;
+			this->pretBilet = c.pretBilet;
+		}
+		return *this;
+	}
 };
