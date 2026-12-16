@@ -62,3 +62,22 @@ public:
 		return this->nrBilete * this->pretBilet;
 	}
 };
+
+class ConcertCaritabil : public Concert{
+private:
+	float procentDonat;
+public:
+	ConcertCaritabil(const char* artist, int nrBilete, float pretBilet,
+		float procentDonat) : Concert(artist, nrBilete, pretBilet) {
+		this->procentDonat = procentDonat;
+	}
+	float sumaDonata() const {
+		float incasariTotale = (float)*this;
+		return incasariTotale * (this->procentDonat / 100.0f);
+	}
+	friend ostream& operator<<(ostream& out, const ConcertCaritabil& cc) {
+		out << (Concert)cc;
+		out << "Procentul donat este: " << cc.procentDonat << "%" << endl;
+		return out;
+	}
+};
