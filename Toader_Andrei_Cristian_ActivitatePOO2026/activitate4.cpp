@@ -81,3 +81,26 @@ public:
 		return out;
 	}
 };
+
+int main() {
+	Concert c1;
+	Concert c2("Inna", 500, 120.5f);
+
+	cout << c1 << endl;
+	cout << c2 << endl;
+
+	c2 += 50;
+	cout << "Dupa adaugare bilete:\n" << c2 << endl;
+
+	cout << "Incasari totale c2: " << (float)c2 << endl;
+
+	ofstream fis("concert.txt", ios::out);
+	fis << c2;
+	fis.close();
+
+	ConcertCaritabil cc("Smiley", 1000, 100.0f, 25.0f);
+	cout << cc;
+	cout << "Suma donata: " << cc.sumaDonata() << endl;
+
+	return 0;
+}
